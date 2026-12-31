@@ -1,0 +1,37 @@
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 56px 10px;border-bottom:4px solid #ff7a00}
+header img{height:52px;max-width:100%;object-fit:contain}
+header button{position:absolute;right:14px;bottom:18px;border:0;background:none;font-size:1.3rem;color:#063478}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:24px}
+@media(min-width:860px){main{grid-template-columns:380px 1fr;align-items:start}}
+main .card{width:100%}
+select,textarea{font:inherit;font-size:16px}
+.field select{flex:1;border:0;background:none;padding:12px 0;min-width:0}
+textarea{width:100%;margin-top:6px;border:1.5px solid #c9d8ee;border-radius:12px;padding:12px}
+.upload{border:2px dashed #1673e6;border-radius:12px;padding:18px;text-align:center;cursor:pointer}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.thumb{position:relative;width:76px;height:76px}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.thumb button{position:absolute;top:2px;width:26px;height:26px;border:0;border-radius:50%;background:#041f52;color:#fff}
+.thumb [data-remove]{right:2px}
+.thumb [data-cover]{left:2px}
+.thumb:first-child [data-cover]{background:#ff7a00}
+h2{margin-bottom:10px}
+section>.field{background:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.item{background:#fff;border-radius:14px;overflow:hidden;padding-bottom:8px}
+.item img{width:100%;aspect-ratio:1;object-fit:contain}
+.item h3,.item p{padding:4px 10px;font-size:.9rem;overflow-wrap:anywhere}
+.item p{color:#e86a00;font-weight:700}
+.item.off img{opacity:.35}
+.tools{display:flex;justify-content:space-around}
+.tools button,.close{border:0;background:#eef4fc;color:#063478;border-radius:10px;width:36px;height:36px;cursor:pointer}
+.ghost{display:block;width:100%;margin-top:12px;padding:12px;border:1.5px solid #063478;border-radius:12px;background:#fff;color:#063478;font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+dialog{margin:auto;width:min(92%,460px);max-height:90dvh;border:0;border-radius:18px;padding:18px}
+dialog::backdrop{background:#041f52cc}
+dialog img{width:100%;margin-top:10px;border-radius:12px}
+.close{float:right}
+body{overflow-x:hidden}
+main{width:100%;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:380px minmax(0,1fr)}}
+header img{width:160px;object-fit:contain}

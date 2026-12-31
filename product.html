@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Products | Mayasa Communication</title>
+<link rel="icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="preload" as="image" href="https://i.imgur.com/SdGhnOm.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" crossorigin>
+<script src="/speed.js"></script>
+<script src="/loading.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/admin.css">
+<link rel="stylesheet" href="/product.css">
+</head>
+<body>
+<header><img src="https://i.imgur.com/SdGhnOm.png" alt="Mayasa Communication"><button id="logout" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button></header>
+<main>
+<p style="grid-column:1/-1"><a href="/other.html"><i class="fa-solid fa-bell"></i> View orders</a> &nbsp; <a href="/analysis.html"><i class="fa-solid fa-chart-column"></i> Analysis</a> &nbsp; <a href="/ad.html"><i class="fa-solid fa-bullhorn"></i> Adverts</a></p>
+<form class="card" id="form">
+<h1 id="title">Post a product</h1>
+<label>Product name<span class="field"><i class="fa-solid fa-box"></i><input name="name" required minlength="2" maxlength="150"></span></label>
+<label>Category<span class="field"><i class="fa-solid fa-layer-group"></i><select name="category"><option>Electrical Materials</option><option>Computers & Accessories</option><option>Chargers & USB</option><option>Networking Devices</option><option>Power Solutions</option><option>Other</option></select></span></label>
+<label class="upload"><i class="fa-solid fa-cloud-arrow-up"></i> Add photos<input id="files" type="file" accept="image/*" multiple hidden></label>
+<div id="thumbs"></div>
+<label>Quality and details<textarea name="description" rows="4"></textarea></label>
+<label>Options, separated by commas<span class="field"><i class="fa-solid fa-sliders"></i><input name="options" placeholder="64GB, 128GB"></span></label>
+<label>Price<span class="field"><i class="fa-solid fa-naira-sign"></i><input name="price" type="number" min="1" step="0.01" inputmode="decimal" required></span></label>
+<button class="primary" id="post">Post</button>
+<button type="button" class="ghost" id="cancel" hidden>Cancel edit</button>
+<p class="msg" id="msg" role="status"></p>
+</form>
+<section>
+<h2>My shop</h2>
+<span class="field"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="search" placeholder="Search your products"></span>
+<div id="list"></div>
+<button class="ghost" id="more" hidden>Load more</button>
+</section>
+</main>
+<dialog id="box"></dialog>
+<script type="module" src="/product.js"></script>
+<script src="/footer.js"></script>
+</body>
+</html>

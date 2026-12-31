@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Analysis | Mayasa Communication</title>
+<link rel="icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="preload" as="image" href="https://i.imgur.com/SdGhnOm.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" crossorigin>
+<script src="/speed.js"></script>
+<script src="/loading.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/admin.css">
+<link rel="stylesheet" href="/product.css">
+<style>
+main.stats{display:block;max-width:720px}
+.stats a{color:#063478;margin-right:16px}
+#cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+#cards div{background:#fff;border-radius:14px;border-bottom:4px solid #ff7a00;padding:14px;font-size:.8rem;overflow-wrap:anywhere}
+#cards b{display:block;font-size:1.35rem}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;background:#fff;border-radius:14px;padding:10px;margin:8px 0 18px}
+.chart button{flex:1;min-height:2px;border:0;border-radius:4px 4px 0 0;background:#0a55b8;transform-origin:bottom;animation:grow .6s}
+.chart button:last-child{background:#ff7a00}
+@keyframes grow{from{transform:scaleY(0)}}
+</style>
+</head>
+<body>
+<header><img src="https://i.imgur.com/SdGhnOm.png" alt="Mayasa Communication"><button id="logout" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button></header>
+<main class="stats">
+<p><a href="/product.html"><i class="fa-solid fa-box"></i> Products</a><a href="/other.html"><i class="fa-solid fa-bell"></i> Orders</a></p>
+<p class="msg" id="msg" role="status"></p>
+<p id="trend"></p>
+<div id="cards"></div>
+<h2>Sales, last 30 days</h2><div class="chart" id="sales"></div>
+<h2>Visitors, last 30 days</h2><div class="chart" id="visitors"></div>
+<p id="pick">Tap a bar to see that day.</p>
+<h2>Best sellers</h2><div id="top"></div>
+</main>
+<script type="module" src="/analysis.js"></script>
+<script src="/footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Admin registration | Mayasa Communication</title>
+<link rel="icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="preload" as="image" href="https://i.imgur.com/SdGhnOm.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" crossorigin>
+<script src="/speed.js"></script>
+<script src="/loading.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="gate">
+<form class="card" id="form">
+<img src="https://i.imgur.com/SdGhnOm.png" alt="Mayasa Communication">
+<h1>Create admin account</h1>
+<label>Full name<span class="field"><i class="fa-solid fa-user"></i><input name="full_name" type="text" required autocomplete="name"></span></label>
+<label>Email<span class="field"><i class="fa-solid fa-envelope"></i><input name="email" type="email" required autocomplete="email"></span></label>
+<label>Password<span class="field"><i class="fa-solid fa-lock"></i><input name="password" type="password" required autocomplete="new-password"><button type="button" data-eye aria-label="Show password"><i class="fa-solid fa-eye"></i></button></span></label>
+<label>Confirm password<span class="field"><i class="fa-solid fa-lock"></i><input name="confirm" type="password" required autocomplete="new-password"><button type="button" data-eye aria-label="Show password"><i class="fa-solid fa-eye"></i></button></span></label>
+<label>Setup code<span class="field"><i class="fa-solid fa-key"></i><input name="setup_code" type="password" required autocomplete="off"><button type="button" data-eye aria-label="Show password"><i class="fa-solid fa-eye"></i></button></span></label>
+<button class="primary">Create account</button>
+<p class="msg" id="msg" role="alert"></p>
+</form>
+</main>
+<script type="module">
+import { bindEyes } from '/auth.js';
+const form = document.getElementById('form');
+const msg = document.getElementById('msg');
+const button = form.querySelector('.primary');
+bindEyes(form);
+form.onsubmit = async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  msg.className = 'msg';
+  if (data.password !== data.confirm) { msg.textContent = 'The two passwords do not match.'; return; }
+  button.disabled = true;
+  msg.textContent = '';
+  try {
+    const res = await fetch('/api/get', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const out = await res.json();
+    msg.textContent = out.message;
+    if (out.success) { msg.className = 'msg ok'; form.reset(); }
+  } catch {
+    msg.textContent = 'No connection. Please try again.';
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>

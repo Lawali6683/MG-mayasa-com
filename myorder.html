@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>My orders | Mayasa Communication</title>
+<link rel="icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="preload" as="image" href="https://i.imgur.com/SdGhnOm.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" crossorigin>
+<script src="/speed.js"></script>
+<script src="/loading.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/index.css">
+<link rel="stylesheet" href="/payother.css">
+</head>
+<body>
+<header><img src="https://i.imgur.com/SdGhnOm.png" alt="Mayasa Communication"></header>
+<main class="pay">
+<a href="/index.html"><i class="fa-solid fa-arrow-left"></i> Back to shop</a>
+<h2>My orders</h2>
+<div id="list"></div>
+<form id="form">
+<h2>Find my order</h2>
+<label>Order code<input name="code" placeholder="MG..."></label>
+<label>Or your email<input name="email" type="email"></label>
+<label>and your phone number<input name="phone" type="tel"></label>
+<button class="order">Find order</button>
+<p id="msg" role="alert"></p>
+</form>
+</main>
+<script type="module">
+import { downloadSlip, makeQR } from '/slip.js';
+const $ = id => document.getElementById(id);
+const form = $('form'), list = $('list'), msg = $('msg');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const STATUS = { paid: 'Pending: we are preparing it', sent: 'Sent: on the way to you', received: 'Received' };
+let codes = [];
+try { codes = JSON.parse(localStorage.getItem('mg_codes')) || []; } catch {}
+
+async function show(code, save) {
+  const res = await fetch('/api/myorder?code=' + encodeURIComponent(code));
+  const { order, error } = await res.json();
+  if (!order) throw new Error(error);
+  if (save && !codes.includes(order.code)) {
+    codes.unshift(order.code);
+    try { localStorage.setItem('mg_codes', JSON.stringify(codes)); } catch {}
+  }
+  let card = $(order.code);
+  if (!card) {
+    card = document.createElement('article');
+    card.id = order.code;
+    card.className = 'item';
+    list.appendChild(card);
+  }
+  card.style.marginBottom = '14px';
+  card.innerHTML = `<h3>${esc(order.code)}</h3><p>${STATUS[order.status]}</p><p class="price">₦${Number(order.total).toLocaleString('en-NG')}</p>
+${order.order_items.map(i => `<p>${i.quantity} x ${esc(i.name)}</p>`).join('')}
+<button class="add" data-pdf><i class="fa-solid fa-file-pdf"></i> Download slip</button>
+<button class="add" data-qr><i class="fa-solid fa-qrcode"></i> Show QR code</button>
+${order.status === 'sent' ? '<button class="add" data-got><i class="fa-solid fa-check"></i> I have received it</button>' : ''}`;
+  card.querySelectorAll('button').forEach(b => b.style.marginTop = '8px');
+  card.querySelector('[data-pdf]').onclick = () => downloadSlip(order).catch(() => msg.textContent = 'Could not create the PDF. Try again.');
+  card.querySelector('[data-qr]').onclick = async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    const image = new Image(200, 200);
+    image.src = await makeQR(order.code);
+    button.after(image);
+  };
+  const got = card.querySelector('[data-got]');
+  if (got) got.onclick = async () => {
+    if (got.dataset.sure !== '1') { got.dataset.sure = '1'; got.textContent = 'Tap again to confirm'; return; }
+    got.disabled = true;
+    const out = await (await fetch('/api/myorder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'confirm', code: order.code }) })).json();
+    msg.textContent = out.error || 'Thank you. Problems? Call 08030501230.';
+    show(order.code);
+  };
+}
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  msg.textContent = '';
+  const data = Object.fromEntries(new FormData(form));
+  try {
+    if (data.code.trim()) await show(data.code.trim(), true);
+    else {
+      const out = await (await fetch('/api/myorder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })).json();
+      if (!out.codes) throw new Error(out.error);
+      for (const code of out.codes) await show(code, true);
+    }
+  } catch (error) {
+    msg.textContent = error.message || 'No connection. Try again.';
+  }
+};
+
+const scanned = new URLSearchParams(location.search).get('code');
+for (const code of new Set([scanned, ...codes].filter(Boolean))) await show(code, true).catch(() => {});
+</script>
+<script src="/footer.js"></script>
+<script src="/notice.js"></script>
+<script src="/social.js"></script>
+</body>
+</html>

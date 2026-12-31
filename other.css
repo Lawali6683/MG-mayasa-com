@@ -1,0 +1,13 @@
+main.orders{display:block;max-width:640px}
+.orders a{color:#063478}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+#tabs button{border:0;border-radius:14px;background:#fff;padding:12px 4px;font:600 .75rem Poppins,sans-serif;color:#063478;cursor:pointer}
+#tabs b{display:block;font-size:1.6rem}
+#tabs .on{background:#063478;color:#fff}
+.order{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border-left:6px solid #1673e6;border-radius:14px;padding:14px;margin-top:10px}
+.order.late{border-color:#d32f2f;animation:alarm 1.5s infinite}
+.order button,#box .call{border:0;border-radius:12px;background:#ff7a00;color:#fff;padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+#box p{margin-top:8px;overflow-wrap:anywhere}
+#box .items img{width:52px;height:52px;object-fit:contain;margin:0 8px 0 0;vertical-align:middle}
+@keyframes alarm{50%{box-shadow:0 0 0 5px #d32f2f55}}
+@media(prefers-reduced-motion:reduce){.order.late{animation:none}}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checkout | Mayasa Communication</title>
+<link rel="icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="apple-touch-icon" href="https://i.imgur.com/SdGhnOm.png">
+<link rel="preconnect" href="https://i.imgur.com">
+<link rel="preload" as="image" href="https://i.imgur.com/SdGhnOm.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" crossorigin>
+<script src="/speed.js"></script>
+<script src="/loading.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="/index.css">
+<link rel="stylesheet" href="/payother.css">
+</head>
+<body>
+<header><img src="https://i.imgur.com/SdGhnOm.png" alt="Mayasa Communication"></header>
+<main class="pay">
+<a href="/index.html"><i class="fa-solid fa-arrow-left"></i> Back to shop</a>
+<section id="done" hidden></section>
+<form id="form">
+<h2>Your order</h2>
+<div id="items"></div>
+<h2>Delivery details</h2>
+<label>Full name<input name="full_name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Country<input name="country" ></label>
+<label>Phone number<input name="phone" type="tel" required pattern="\+?[0-9]{10,15}"></label>
+<label>Second phone number (optional)<input name="phone2" type="tel"></label>
+<label>State<input name="state" list="states" required></label>
+<label>Local government<input name="lga" required></label>
+<label>Delivery address<input name="address" required autocomplete="street-address"></label>
+<datalist id="states"><option value="Abia"><option value="Adamawa"><option value="Akwa Ibom"><option value="Anambra"><option value="Bauchi"><option value="Bayelsa"><option value="Benue"><option value="Borno"><option value="Cross River"><option value="Delta"><option value="Ebonyi"><option value="Edo"><option value="Ekiti"><option value="Enugu"><option value="FCT"><option value="Gombe"><option value="Imo"><option value="Jigawa"><option value="Kaduna"><option value="Kano"><option value="Katsina"><option value="Kebbi"><option value="Kogi"><option value="Kwara"><option value="Lagos"><option value="Nasarawa"><option value="Niger"><option value="Ogun"><option value="Ondo"><option value="Osun"><option value="Oyo"><option value="Plateau"><option value="Rivers"><option value="Sokoto"><option value="Taraba"><option value="Yobe"><option value="Zamfara"></datalist>
+<button class="order" id="pay">Pay now</button>
+<p id="msg" role="alert"></p>
+</form>
+</main>
+<script type="module" src="/payother.js"></script>
+<script src="/footer.js"></script>
+<script src="/notice.js"></script>
+<script src="/social.js"></script>
+</body>
+</html>
