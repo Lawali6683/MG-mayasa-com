@@ -17,7 +17,7 @@ async function send(action, extra = {}) {
     $('fee').value = s.monthly_fee;
     $('enforce').textContent = s.enforce ? 'Turn billing off' : 'Turn billing on (test now)';
     $('enforce').hidden = s.unlimited;
-    $('orders').innerHTML = '<label>Recent orders</label>' + out.orders.map(o => `<p>${esc(o.code)} | ${esc(o.full_name)} | ${naira(o.total)} | ${o.status}${out.test && o.status === 'unpaid' ? ` <button data-code="${esc(o.code)}">Mark paid (test)</button>` : ''}</p>`).join('');
+    $('orders').innerHTML = '<label>Recent orders</label>' + out.orders.map(o => `<p>${esc(o.code)} | ${esc(o.full_name)} | ${naira(o.total)} | ${o.status}</p>`).join('');
   } catch {
     $('msg').textContent = 'No connection.';
   }
@@ -27,7 +27,6 @@ $('login').onsubmit = event => { event.preventDefault(); pin = $('pin').value; s
 $('panel').onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.code) return send('activate', { code: button.dataset.code });
   const action = button.dataset.act;
   if (['pay', 'unlimited'].includes(action) && !confirm('Are you sure?')) return;
   send(action, { fee: $('fee').value, months: Number($('months').value) });
