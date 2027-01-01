@@ -39,7 +39,7 @@ async function load(fresh) {
   if (fresh) page = 0;
   const current = ++request;
   if (fresh) list.innerHTML = '<article class="item sk"></article>'.repeat(4);
-  let query = supabase.from('products').select('id,name,price,images,description,options,category').eq('is_available', true)
+  let query = supabase.from('products').select('id,name,price,images,description,options,category,created_at').eq('is_available', true)
     .order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
   const term = $('search').value.trim().replace(/[%_\\]/g, '');
   if (term) query = query.ilike('name', `%${term}%`);
@@ -51,10 +51,12 @@ async function load(fresh) {
   if (!term && !category) data.sort((a, b) => (likes[b.category] || 0) - (likes[a.category] || 0));
   data.forEach((p, i) => {
     const card = document.createElement('article');
-    card.className = 'item';
+    card.className = `item c${(page * PAGE + i) % 4}`;
     card.style.setProperty('--i', i);
-    card.innerHTML = `<img src="${esc(thumb(p.images[0], 'l'))}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p class="price">${naira(p.price)}</p><button class="add"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>`;
-    card.querySelector('img').onclick = () => view(p);
+    const fresh14 = Date.now() - new Date(p.created_at) < 12096e5;
+    card.innerHTML = `<div class="pic"><img class="shot" src="${esc(thumb(p.images[0], 'l'))}" alt="${esc(p.name)}" loading="lazy"><img class="brand" src="https://i.imgur.com/SdGhnOm.png" alt="">${fresh14 ? '<span class="tag">New</span>' : ''}<span class="ship"><i class="fa-solid fa-truck-fast"></i> Free delivery</span></div>
+<h3>${esc(p.name)}</h3><p class="price">${naira(p.price)}</p><div class="chips">${p.options.slice(0, 3).map(o => `<span>${esc(o)}</span>`).join('')}</div><button class="add"><i class="fa-solid fa-cart-plus"></i> Add to cart</button>`;
+    card.querySelector('.shot').onclick = () => view(p);
     card.querySelector('.add').onclick = () => add(p);
     list.appendChild(card);
   });
