@@ -52,7 +52,7 @@ export async function onRequestPost({ request, env }) {
       callback_url: new URL(request.url).origin + '/payother.html', metadata: { order_code: order.code }
     });
     if (!started.status) return json({ error: 'Could not start the payment. Try again.' }, 502);
-    return json({ url: started.data.authorization_url });
+    return json({ url: started.data.authorization_url, reference });
   } catch {
     return json({ error: 'Server error. Please try again.' }, 500);
   }
