@@ -11,3 +11,7 @@
 #done i{font-size:4.5rem;color:#1faa53;animation:bump 1s 2}
 #done h2{margin:14px 0}
 [hidden]{display:none!important}
+.spinner{width:64px;height:64px;margin:auto;border-radius:50%;border:6px solid #d3e2f7;border-top-color:#ff7a00;animation:spin 1s linear infinite}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:50;pointer-events:none;animation:fall 2.8s ease-in forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
