@@ -12,7 +12,6 @@ export async function onRequestPost({ request, env }) {
       return json({ error: 'Wrong PIN.' }, 401);
     }
     if (sub.fails) await save({ fails: 0 });
-    const test = String(env.PAY_SECRET_KEY || '').startsWith('sk_test_');
 
     if (body.action === 'fee' && Number(body.fee) >= 0) await save({ monthly_fee: Number(body.fee) });
     if (body.action === 'enforce') await save({ enforce: !sub.enforce });
@@ -28,8 +27,6 @@ export async function onRequestPost({ request, env }) {
       await save({ paid_until: date.toISOString().slice(0, 10) });
       await db(env, 'founder_payments', 'POST', { months, amount: months * sub.monthly_fee });
     }
-    if (body.action === 'activate' && test && /^MG[A-F0-9]{12}$/.test(body.code))
-      await db(env, `orders?code=eq.${body.code}&status=eq.unpaid`, 'PATCH', { status: 'paid', paid_at: new Date().toISOString() });
 
     [sub] = await db(env, 'subscription?id=eq.1&select=monthly_fee,paid_until,enforce,unlimited');
     const payments = await db(env, 'founder_payments?select=amount,created_at&order=created_at.desc&limit=1000');
@@ -37,7 +34,7 @@ export async function onRequestPost({ request, env }) {
     const now = new Date().toISOString();
     const visits = await db(env, 'visits?select=visitor_id&order=day.desc&limit=1000');
     const orders = await db(env, 'orders?select=code,full_name,total,status&order=created_at.desc&limit=20');
-    return json({ sub, month: since(now.slice(0, 7)), year: since(now.slice(0, 4)), visitors: new Set(visits.map(v => v.visitor_id)).size, orders, test });
+    return json({ sub, month: since(now.slice(0, 7)), year: since(now.slice(0, 4)), visitors: new Set(visits.map(v => v.visitor_id)).size, orders });
   } catch {
     return json({ error: 'Server error. Run founder.sql and check the settings.' }, 500);
   }
