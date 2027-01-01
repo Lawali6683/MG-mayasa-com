@@ -16,23 +16,38 @@ $('cats').innerHTML = CATS.map(([value, icon, label]) => `<button data-cat="${es
 
 let ads = [];
 function placeAds() {
-  list.querySelectorAll('.ad,.promo-row').forEach(a => a.remove());
   const cards = [...list.querySelectorAll('.item:not(.sk)')];
+  if (!cards.length) list.querySelectorAll('.ad').forEach(a => a.remove());
+  else list.replaceChildren();
   const items = ads.length ? ads : [{ image: 'https://i.imgur.com/5kIjd6K.png', link: '#shop' }];
-  const spots = cards.filter((_, i) => i % 6 === 5);
-  if (!spots.length) spots.push(null);
-  spots.forEach((after, i) => {
-    const ad = items[i % items.length];
+  let shown = 0;
+  const advert = () => {
+    const ad = items[shown % items.length];
     const a = document.createElement('a');
-    a.className = `ad s${i % 3}`;
+    a.className = 'ad';
     a.href = ad.link || '#shop';
     if (/^http/i.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
     a.innerHTML = `<img src="${esc(thumb(ad.image, 'h'))}" alt="Advert" loading="lazy">`;
     if (ad.id) a.onclick = () => supabase.rpc('ad_click', { p_id: ad.id }).then(() => {});
-    if (after) after.after(a);
-    else list.appendChild(a);
-  });
-  if (cards.length >= 10 && window.mgPromo) cards[9].after(window.mgPromo());
+    list.appendChild(a);
+    shown++;
+  };
+  const blocks = [['grid', 4], ['big', 1], ['swipe', 5]];
+  for (let i = 0, turn = 0; i < cards.length; turn++) {
+    const [type, size] = blocks[turn % blocks.length];
+    const group = cards.slice(i, i + size);
+    i += group.length;
+    group.forEach(card => card.classList.toggle('big', type === 'big'));
+    if (type === 'swipe') {
+      const strip = document.createElement('div');
+      strip.className = 'swipe';
+      strip.append(...group);
+      list.appendChild(strip);
+      advert();
+      if (turn === 2 && cards.length >= 10 && window.mgPromo) list.appendChild(window.mgPromo());
+    } else list.append(...group);
+  }
+  if (!shown) advert();
 }
 
 async function load(fresh) {
