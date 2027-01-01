@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site check</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#041f52;color:#fff}p{margin:6px 0;padding:10px;border-radius:10px;background:#0b2f70;overflow-wrap:anywhere}.ok{border-left:6px solid #2ecc71}.bad{border-left:6px solid #ff5252}</style>
+</head>
+<body>
+<h2>Site check</h2>
+<div id="out"></div>
+<script>
+const FILES = ['index.html', 'admin.html', 'admin.css', 'auth.js', 'supabase.js', 'loading.js', 'speed.js', 'footer.js', 'social.js', 'notice.js', 'sw.js', 'index.js', 'index.css', 'menu.css', 'product.html', 'product.js', 'product.css', 'other.html', 'other.js', 'other.css', 'analysis.html', 'analysis.js', 'ad.html', 'ad.js', 'start.html', 'myorder.html', 'slip.js', 'payother.html', 'payother.js', 'payother.css', 'about.html', 'founder.html', 'founder.js', '404.html'];
+const out = document.getElementById('out');
+const line = (ok, text) => {
+  const p = document.createElement('p');
+  p.className = ok ? 'ok' : 'bad';
+  p.textContent = (ok ? '✔ ' : '✖ ') + text;
+  out.appendChild(p);
+};
+const get = path => fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+
+(async () => {
+  let home = '';
+  try { home = await (await get('/')).text(); } catch {}
+  for (const name of FILES) {
+    try {
+      const res = await get('/' + name);
+      const text = await res.text();
+      const isHtml = (res.headers.get('content-type') || '').includes('text/html');
+      const fallback = name !== 'index.html' && name !== '404.html' && isHtml && text === home;
+      const wrongType = !name.endsWith('.html') && isHtml;
+      const ok = res.ok && !fallback && !wrongType;
+      line(ok, name + (ok ? '' : ' : MISSING from this deployment'));
+    } catch {
+      line(false, name + ' : could not be checked');
+    }
+  }
+  try {
+    const res = await get('/api/paystack');
+    const ok = (res.headers.get('content-type') || '').includes('json');
+    line(ok, ok ? 'functions/api is working' : 'functions/api is NOT deployed');
+  } catch {
+    line(false, 'functions/api could not be checked');
+  }
+})();
+</script>
+</body>
+</html>
